@@ -172,6 +172,6 @@
 
   const captcha = new URLSearchParams(location.search).get('captcha');
   if (captcha !== 'ok') {
-    location.replace('page1.html');
+    location.replace('/captcha/page1.html');
   }
 })();
