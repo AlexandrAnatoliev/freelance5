@@ -4,17 +4,22 @@
   <meta charset="UTF-8">
   <title>Капча (клиентская, демо)</title>
 
-  <!--
-    ============================================================
-                              СТИЛИ
-    ============================================================
-    styles.css содержит классы .captcha-block, .captcha-input,
-    .captcha-hint и т.д. Без него капча будет работать,
-    но выглядеть «голой». Путь относительный — файл должен
-    лежать рядом с page1.html.
-  -->
-  <link rel="stylesheet" href="/captcha/styles.css">
+  <!-- Конфиг прямо здесь, до всего остального -->
+  <script>
+    window.CAPTCHA_CFG = {
+      styles: '/captcha/styles.css',
+      page1:  '/captcha/page1.html',
+      page2:  '/captcha/page2.html'
+    };
+  </script>
 
+  <!-- CSS из конфига -->
+  <script>
+    document.head.insertAdjacentHTML(
+      'beforeend',
+      `<link rel="stylesheet" href="${CAPTCHA_CFG.styles}">`
+    );
+  </script>
 </head>
 
 <body>
@@ -231,7 +236,7 @@
     const question = `${WORDS[a]} ${op} ${b}`;
     const answer   = op === '+' ? a + b : a - b;
 
-    qEl.textContent = `🤔 Сколько будет: ${question}?`;
+    qEl.textContent = `Сколько будет: ${question}?`;
     aEl.value = '';
     aEl.disabled = false;
     rBtn.disabled = false;
